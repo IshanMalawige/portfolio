@@ -51,7 +51,11 @@ function Experience() {
       startDate: "November 20, 2026",
       endDate: "Present",
       displayDate: "November 20, 2026 - Present",
-      points: [],
+      points: [
+        "Enterprise Server & RAID Configuration: Configured a 1TB RAID 10 storage array across four physical drives on a Dell PowerEdge R720 server, installed Windows Server 2022, and executed full virtual machine (VM) backup and recovery operations to ensure business continuity.",
+        "IT Infrastructure & Troubleshooting: Diagnosed and resolved day-to-day enterprise network connectivity, workstation hardware, and operating system issues across the organization, minimizing user downtime.",
+        "ERP & Application Support: Provided L1/L2 functional and technical support for internal ERP modules, including Sales, Membership, Inventory, and Finance double-entry ledger integrations.",
+      ],
     },
     {
       id: 1,

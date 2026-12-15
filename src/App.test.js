@@ -126,6 +126,15 @@ test("keeps the original Career experience page", () => {
     screen.getByText("November 20, 2026 - Present")
   ).toBeInTheDocument();
   expect(
+    screen.getByText(/Enterprise Server & RAID Configuration:/)
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/IT Infrastructure & Troubleshooting:/)
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/ERP & Application Support:/)
+  ).toBeInTheDocument();
+  expect(
     screen.getByRole("img", { name: "Zincat Technology logo" })
   ).toBeInTheDocument();
   expect(
