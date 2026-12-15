@@ -20,6 +20,20 @@ import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Contact from "./components/Contact/Contact";
 
+function PortfolioPage() {
+  return (
+    <main>
+      <Home />
+      <About />
+      <Career />
+      <Education />
+      <Projects />
+      <Articles />
+      <Contact />
+    </main>
+  );
+}
+
 function App() {
   const [load, updateload] = useState(true);
 
@@ -38,20 +52,11 @@ function App() {
         <Navbar />
         <ScrollToTop />
         <Routes>
-          <Route
-            path="/"
-            element={
-              <main>
-                <Home />
-                <About />
-                <Career />
-                <Education />
-                <Projects />
-                <Articles />
-                <Contact />
-              </main>
-            }
-          />
+          <Route path="/" element={<PortfolioPage />} />
+          <Route path="/about" element={<PortfolioPage />} />
+          <Route path="/projects" element={<PortfolioPage />} />
+          <Route path="/articles" element={<PortfolioPage />} />
+          <Route path="/contact" element={<PortfolioPage />} />
           <Route path="/experience" element={<Career />} />
           <Route path="/education" element={<Education />} />
           <Route path="*" element={<Navigate to="/" replace />} />

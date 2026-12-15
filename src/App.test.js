@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
 
 jest.mock("./components/Particle", () => () => null);
@@ -10,6 +10,7 @@ jest.mock("react-pdf", () => ({
 
 beforeEach(() => {
   window.scrollTo = jest.fn();
+  Element.prototype.scrollIntoView = jest.fn();
   window.history.replaceState({}, "", "/");
 });
 
@@ -30,6 +31,14 @@ test("renders the scrollable portfolio with Career and Education sections", () =
   expect(screen.getByRole("link", { name: /education/i })).toHaveAttribute(
     "href",
     "/education"
+  );
+  expect(screen.getByRole("link", { name: /about/i })).toHaveAttribute(
+    "href",
+    "/about"
+  );
+  expect(screen.getByRole("link", { name: /projects/i })).toHaveAttribute(
+    "href",
+    "/projects"
   );
   expect(screen.getByRole("link", { name: /career/i })).toHaveAttribute(
     "href",
@@ -126,4 +135,62 @@ test("keeps the original Career experience page", () => {
     screen.getByRole("img", { name: "Sri Lanka Telecom PLC logo" })
   ).toBeInTheDocument();
   expect(screen.getByText("Network Engineer Intern")).toBeInTheDocument();
+});
+
+test("navigates to the Projects section without a URL fragment", async () => {
+  window.history.pushState({}, "", "/education");
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  const scrollIntoView = jest.fn();
+  Element.prototype.scrollIntoView = scrollIntoView;
+
+  try {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("link", { name: /projects/i }));
+
+    expect(
+      await screen.findByRole("heading", { name: /my recent works/i })
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/projects");
+    expect(window.location.hash).toBe("");
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "start",
+    });
+  } finally {
+    if (originalScrollIntoView) {
+      Element.prototype.scrollIntoView = originalScrollIntoView;
+    } else {
+      delete Element.prototype.scrollIntoView;
+    }
+  }
+});
+
+test("navigates from Career to About without a URL fragment", async () => {
+  window.history.pushState({}, "", "/experience");
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  const scrollIntoView = jest.fn();
+  Element.prototype.scrollIntoView = scrollIntoView;
+
+  try {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("link", { name: /about/i }));
+
+    expect(
+      await screen.findByRole("heading", { name: /know who/i })
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/about");
+    expect(window.location.hash).toBe("");
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "start",
+    });
+  } finally {
+    if (originalScrollIntoView) {
+      Element.prototype.scrollIntoView = originalScrollIntoView;
+    } else {
+      delete Element.prototype.scrollIntoView;
+    }
+  }
 });

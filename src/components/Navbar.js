@@ -33,7 +33,7 @@ function NavBar() {
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand href="/#home" className="d-flex" style={{ alignItems: "center", textDecoration: "none" }}>
+        <Navbar.Brand as={Link} to="/" className="d-flex" style={{ alignItems: "center", textDecoration: "none" }}>
           <div style={{
             fontFamily: "monospace",
             fontSize: "1.5rem",
@@ -62,16 +62,21 @@ function NavBar() {
         </Navbar.Toggle>
 
         <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
+          <Nav className="ms-auto" defaultActiveKey="/">
             <Nav.Item>
-              <Nav.Link href="/#home" onClick={() => updateExpanded(false)}>
+              <Nav.Link
+                as={Link}
+                to="/"
+                onClick={() => updateExpanded(false)}
+              >
                 <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
               </Nav.Link>
             </Nav.Item>
 
             <Nav.Item>
               <Nav.Link
-                href="/#about"
+                as={Link}
+                to="/about"
                 onClick={() => updateExpanded(false)}
               >
                 <AiOutlineUser style={{ marginBottom: "2px" }} /> About
@@ -100,7 +105,8 @@ function NavBar() {
 
             <Nav.Item>
               <Nav.Link
-                href="/#projects"
+                as={Link}
+                to="/projects"
                 onClick={() => updateExpanded(false)}
               >
                 <AiOutlineFundProjectionScreen
@@ -112,7 +118,8 @@ function NavBar() {
 
             <Nav.Item>
               <Nav.Link
-                href="/#articles"
+                as={Link}
+                to="/articles"
                 onClick={() => updateExpanded(false)}
               >
                 <CgFileDocument style={{ marginBottom: "2px" }} /> Articles
@@ -121,7 +128,8 @@ function NavBar() {
 
             <Nav.Item>
               <Nav.Link
-                href="/#contact"
+                as={Link}
+                to="/contact"
                 onClick={() => updateExpanded(false)}
               >                                 
                 <ImBlog style={{ marginBottom: "2px" }} /> Contact me
